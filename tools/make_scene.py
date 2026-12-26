@@ -241,6 +241,38 @@ for r,(ind,runs) in enumerate([(0,((8,"#e8431c"),(9,"#ffd08a"))),(1,((5,"#ff8a2e
     for ln,c in runs: put(a,(u>p)&(u<p+ln/40)&(v<top)&(v>top-.058),c); p+=ln/40+.05
 save("laptop",a)
 
+# the big spellbook in the toolkit: two arched pages on a leather cover. "leaf" is the loose page phones get
+PAPER=["#8a6440","#a88054","#c09a6a","#d0ae7e","#dcbf90"]
+g2=np.random.default_rng(4)
+def parchment(w,h,shade):
+    n=np.array(Image.fromarray((g2.random((h//9+2,w//9+2))*255).astype("uint8")).resize((w,h),Image.Resampling.BICUBIC))/255
+    p=ramp(np.clip(shade+(n-.5)*.22,0,1),PAPER,.55); fleck=g2.random((h,w)); p[fleck>.997]=hx("#c9a673"); return p
+bw,bh=300,168; a=new(bw,bh); yy,xx=np.mgrid[:bh,:bw]; u=np.abs(xx-(bw-1)/2)/(bw/2)
+arch=5+7*u**5+9*np.exp(-(u/.055)**2); foot=bh-13+4*np.exp(-(u/.05)**2)-3*np.sin(np.clip(u,0,1)*np.pi)
+cover=(yy>=11)&(yy<bh-2)&(xx>0)&(xx<bw-1); put(a,cover,"#4a1618"); put(a,cover&((yy>=bh-4)|(xx<2)|(xx>bw-3)),"#260b0d"); put(a,cover&(yy<13),"#742722")
+for cx in (0,1):
+    q=(xx if cx==0 else bw-1-xx); put(a,cover&(q+(bh-1-yy)<15),"#a8682f"); put(a,cover&(q+(bh-1-yy)<15)&(q+(bh-1-yy)>12),"#6b3b1c")
+for k in range(6,-1,-1): # the edges of the pages underneath
+    pg=(yy>=arch+k*.5)&(yy<foot+k)&(xx>=5-k*.35+2)&(xx<=bw-8+k*.35); put(a,pg,"#7a5636" if k%2 else "#b08a5c")
+pg=(yy>=arch)&(yy<foot)&(xx>=8)&(xx<=bw-9); sh=.95-.75*np.exp(-u/.07)-.3*np.clip((u-.8)/.2,0,1)**2-.16*np.clip((yy-120)/45,0,1)
+a[pg,:3]=parchment(bw,bh,sh)[pg]; put(a,pg&(yy<arch+1),"#ecd4a6"); put(a,pg&(u<.008),"#4a2c1c")
+put(a,(xx>=153)&(xx<158)&(yy>foot-2)&(yy<bh),"#a81e22"); put(a,(xx>=156)&(xx<158)&(yy>foot-2)&(yy<bh),"#6e1216"); save("spellbook",a)
+lw,lh=112,122; a=new(lw,lh); yy,xx=np.mgrid[:lh,:lw]
+rag=lambda n:np.repeat(g2.integers(0,3,n//3+1),3)[:n]
+pg=(xx>=rag(lh)[:,None])&(xx<lw-rag(lh)[:,None])&(yy>=rag(lw)[None])&(yy<lh-rag(lw)[None]); d=np.minimum(np.minimum(xx,lw-1-xx),np.minimum(yy,lh-1-yy))
+a[pg,:3]=parchment(lw,lh,.92-.6*np.exp(-d/4.))[pg]; a[pg,3]=255; save("leaf",a)
+
+# the cauldron that brews while the page loads
+cw,ch=78,62; a=new(cw,ch); yy,xx=np.mgrid[:ch,:cw]; c=(cw-1)/2
+for sx in (-1,1):
+    put(a,(abs(xx-c-sx*(19+(yy-48)*.35))<3)&(yy>44),"#150c0e"); put(a,(abs(xx-c-sx*(19+(yy-48)*.35)+1)<1)&(yy>48),"#4a2620")
+    r=np.hypot((xx-c-sx*33)*1.1,yy-19); put(a,(r<7)&(r>4),"#3a2022"); put(a,(r<7)&(r>5.8)&(yy<19),"#7a4a3c")
+b=((xx-c)/33.5)**2+((yy-31)/22.)**2; body=(b<1)&(yy>10)
+t=.42-(xx-c)/95-(yy-26)/70; a[body,:3]=ramp(np.clip(t,0,1),["#0f090b","#1a1013","#2a191c","#412628","#5c3734"])[body]; a[body,3]=255
+put(a,body&(b>.8)&(yy>38),"#7a2f1c"); put(a,body&(b>.9)&(yy>43),"#d8602a") # firelight from below
+put(a,body&(((xx-c+17)/3.)**2+((yy-27)/8.)**2<1),"#7d5148")
+rim=((xx-c)/34.5)**2+((yy-11)/6.5)**2; put(a,rim<1,"#4a2b2b"); put(a,(rim<1)&(yy<9),"#7a4a40"); put(a,(rim<1)&(yy>14),"#2a1719"); put(a,((xx-c)/30.)**2+((yy-10.5)/4.3)**2<1,"#0d0708"); save("cauldron",a)
+
 # fireball with a curling tail, head at the upper left
 a=new(73,40)
 for i in np.linspace(1,0,260):

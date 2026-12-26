@@ -7,7 +7,7 @@ export default function Process() {
       <Wave k={1} />
       <Sprite name="vine-l" className="deco d-vine-l" drift="-110" /><Sprite name="vine-r" className="deco d-vine-r" drift="-80" />
       <div className="wrap">
-        <Head title="My Process" sub="How I turn ideas into meaningful products." />
+        <Head title="How I Work" sub="Five steps, start to finish." />
         <div className="path"><div className="comet" aria-hidden="true"><Sprite name="comet" /></div>
           <ol>{steps.map(([I, t, d], i) => (
             <li key={t}><span className="orb"><I className="i" aria-hidden="true" /></span><h3>{t}</h3><p>{d}</p>

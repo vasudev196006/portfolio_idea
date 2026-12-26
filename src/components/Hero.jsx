@@ -46,7 +46,7 @@ export default function Hero({ onWizard }) {
         <p className="hi">{me.hello}</p>
         <h1><Letters text={me.name} /></h1>
         <p className="lede">{me.lede}</p>
-        <div className="cta"><a className="btn solid" href="#projects">View Projects <ArrowUpRight className="i" /></a><a className="btn" href="#about">About Me</a></div>
+        <div className="cta"><a className="btn solid" href="#projects">See My Projects <ArrowUpRight className="i" /></a><a className="btn" href="#about">About Me</a></div>
       </div>
     </section>
   );

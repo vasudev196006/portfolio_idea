@@ -17,8 +17,8 @@ export default function Projects() {
     <section className="projects" id="projects" data-live>
       <Sprite name="bloom-l2" className="deco d-bloom-l2" />
       <div className="wrap">
-        <Head title="Projects" sub="A few things I’ve built, designed, and loved working on.">
-          <a className="btn small" href={me.allProjects} target="_blank" rel="noopener">View All Projects <ArrowUpRight className="i" /></a>
+        <Head title="Projects" sub="Three things I’ve made.">
+          <a className="btn small" href={me.allProjects} target="_blank" rel="noopener">More on GitHub <ArrowUpRight className="i" /></a>
         </Head>
       </div>
       <div className="rail">

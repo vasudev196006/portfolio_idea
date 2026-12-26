@@ -1,11 +1,11 @@
 import { useEffect, useRef } from 'react';
-import { createPortal } from '../magic/portal.js';
+import { createCauldron } from '../magic/cauldron.js';
 
-export default function Preloader({ portal }) {
+export default function Preloader({ brew }) {
   const canvas = useRef(null);
   useEffect(() => {
-    const p = createPortal(canvas.current); portal.current = p;
-    return () => { p.dispose(); if (portal.current === p) portal.current = null; };
-  }, [portal]);
+    const p = createCauldron(canvas.current); brew.current = p;
+    return () => { p.dispose(); if (brew.current === p) brew.current = null; };
+  }, [brew]);
   return <div className="loader" role="status" aria-label="Loading"><canvas ref={canvas} aria-hidden="true" /></div>;
 }

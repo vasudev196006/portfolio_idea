@@ -11,7 +11,7 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const mid = (el) => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
 const rnd = gsap.utils.random;
 
-/* ---------- preloader: the ring closes with real progress ---------- */
+/* ---------- preloader: the cauldron boils with real progress ---------- */
 export async function preload(root, wizard, progress) {
   const jobs = [...$$('img:not(.poster)', root).map((i) => i.decode().catch(() => {})), document.fonts.ready, wizard];
   let done = 0;
@@ -20,14 +20,14 @@ export async function preload(root, wizard, progress) {
   await new Promise((r) => { setTimeout(r, still ? 0 : 900); });
 }
 
-/* ---------- the portal grows until it swallows the screen and the hero assembles ---------- */
-export function dawn(portal, done) {
-  if (still || !portal) return done();
+/* ---------- the cauldron goes up in smoke, and the hero assembles as it clears ---------- */
+export function dawn(brew, done) {
+  if (still || !brew) return done();
   const wide = innerWidth >= 900;
   const tl = gsap.timeline({ onComplete: done })
-    .add(portal.open(), 0).set('.loader', { pointerEvents: 'none' }, 0.6)
-    .from('.scene', { scale: 1.12, transformOrigin: '50% 60%', duration: 2.2, ease: 'power2.out', clearProps: 'transform' }, 0.3)
-    .from('h1 .ch', { yPercent: () => rnd(-70, 70), xPercent: () => rnd(-60, 60), rotation: () => rnd(-60, 60), scale: 0, autoAlpha: 0, stagger: 0.05, duration: 0.8, ease: 'back.out(1.6)' }, 1.75)
+    .add(brew.open(), 0).set('.loader', { pointerEvents: 'none' }, 0.6)
+    .from('.scene', { scale: 1.12, transformOrigin: '50% 60%', duration: 1.7, ease: 'power2.out', clearProps: 'transform' }, 0.95)
+    .from('h1 .ch', { yPercent: () => rnd(-70, 70), xPercent: () => rnd(-60, 60), rotation: () => rnd(-60, 60), scale: 0, autoAlpha: 0, stagger: 0.05, duration: 0.8, ease: 'back.out(1.6)' }, 1.5)
     .from('.hi, .lede, .hero-copy .cta', { y: 26, autoAlpha: 0, stagger: 0.12, duration: 0.8, ease: 'power3.out' }, '<0.1')
     .from('.thought > *', { scale: 0, autoAlpha: 0, transformOrigin: '80% 100%', stagger: { each: 0.12, from: 2 }, duration: 0.45, ease: 'back.out(2)', clearProps: 'all' }, '<0.5')
     .from('.lamp', { yPercent: -70, duration: 1.2, ease: 'bounce.out' }, '<-0.4')
@@ -101,23 +101,23 @@ export function choreograph({ wizard, onSection }) {
     .fromTo(seal, { x: 60 }, { x: small ? -20 : -34, duration: 0.5, ease: 'sine.inOut' }, 0).to(seal, { x: 16, duration: 0.5, ease: 'sine.inOut' }, 0.5).fromTo(seal, { y: 10 }, { y: (small ? 60 : 300), duration: 1 }, 0);
   rise('.roles li', '.roles', { y: 0, scale: 0, rotation: -30, ease: 'back.out(2)' }); rise('.phases .phase', '.facts-w', { y: 0, scale: 0, ease: 'back.out(2)' }); rise('.facts li', '.facts', { y: 0, x: 26 });
 
-  /* toolkit: the bottle shakes, a spell circle burns open for each kind of tool, and the tools are spat
-     out of the bottle into it; once they land they start to orbit */
-  const jar = $('.s-cloche'), kitEls = $$('.kit'), stacked = innerWidth < 1100;
-  gsap.from('.tethers', { autoAlpha: 0, duration: 1, delay: 1.2, scrollTrigger: { trigger: '.kits', start: 'top 62%', once: true } });
-  kitEls.forEach((kit, n) => {
-    const tools = $$('li', kit), circle = $('.circle', kit), [jx, jy] = mid(jar), off = tools.map((t) => { const [x, y] = mid(t); return [jx - x, jy - jar.offsetHeight * 0.3 - y]; });
-    const open = { r: 0 }, at = stacked ? 0 : [1, 0, 2, 3][n] * 0.28;
-    gsap.timeline({ scrollTrigger: { trigger: stacked ? kit : '.kits', start: stacked ? 'top 75%' : 'top 62%', once: true }, onComplete: () => kit.classList.add('orbiting') })
-      .fromTo(jar, { rotation: 0 }, { keyframes: { rotation: [0, -5, 5, -4, 4, 0] }, duration: 0.5, transformOrigin: '50% 100%', overwrite: 'auto' }, at)
-      .add(() => { const [x, y] = mid(jar); burst(x, y - jar.offsetHeight * 0.4, { n: 20, power: 230, life: 1.2, cool: true }); }, at + 0.2)
-      .from(circle, { scale: 0, autoAlpha: 0, duration: 0.9, ease: 'back.out(1.4)', clearProps: 'transform,opacity,visibility' }, at)
-      .to(open, { r: 1, duration: 0.8, ease: 'power2.out', onUpdate: () => { const [x, y] = mid(kit); ring(x, y, (open.r * kit.offsetWidth) / 2, 5); } }, at)
-      .from($('h3', kit), { scale: 0, autoAlpha: 0, duration: 0.5, ease: 'back.out(2)' }, at + 0.4)
-      .from(tools, { x: (i) => off[i][0], duration: 0.9, stagger: 0.09, ease: 'power1.inOut' }, at + 0.35)
-      .from(tools, { y: (i) => off[i][1], duration: 0.9, stagger: 0.09, ease: 'back.in(1.4)' }, at + 0.35)
-      .from(tools, { scale: 0.1, rotation: -260, autoAlpha: 0, duration: 0.9, stagger: { each: 0.09, onComplete() { const [x, y] = mid(this.targets()[0]); burst(x, y, { n: 7, power: 90 }); } }, ease: 'power2.out' }, at + 0.35);
-  });
+  /* toolkit: the book falls open, the bottle spits the tools out red-hot, and each one cools into ink where it lands */
+  const jar = $('.s-cloche'), leaves = $$('.leaf'), inks = $$('.kit .ink'), [jx, jy] = mid(jar), HOT = 'brightness(0) invert(0.6) sepia(1) saturate(9) hue-rotate(-16deg)';
+  const off = inks.map((t) => { const [x, y] = mid(t); return [jx - x, jy - jar.offsetHeight * 0.3 - y]; }), flat = innerWidth < 1000;
+  const spit = (list, trigger, start, wait) => gsap.timeline({ scrollTrigger: { trigger, start, once: true } })
+    .fromTo(jar, { rotation: 0 }, { keyframes: { rotation: [0, -5, 5, -4, 4, -3, 0] }, duration: 1, transformOrigin: '50% 100%', overwrite: 'auto' }, wait)
+    .add(() => { const [x, y] = mid(jar); burst(x, y - jar.offsetHeight * 0.4, { n: 30, power: 220, life: 1.2, cool: true }); }, wait + 0.15)
+    .from(list, { x: (i, el) => off[inks.indexOf(el)][0], duration: 0.85, stagger: 0.09, ease: 'power1.inOut' }, wait + 0.2)
+    .from(list, { y: (i, el) => off[inks.indexOf(el)][1], duration: 0.85, stagger: 0.09, ease: 'back.in(1.5)' }, wait + 0.2)
+    .from(list, { scale: 0.2, rotation: -200, autoAlpha: 0, duration: 0.85, stagger: { each: 0.09, onComplete() { const [x, y] = mid(this.targets()[0]); burst(x, y, { n: 6, power: 70 }); } }, ease: 'power2.out' }, wait + 0.2)
+    .fromTo(list, { filter: HOT }, { filter: 'brightness(1) invert(0) sepia(0) saturate(1) hue-rotate(0deg)', duration: 0.9, stagger: 0.09, ease: 'power1.in', clearProps: 'filter' }, wait + 1.05)
+    .from(list.map((el) => el.nextElementSibling), { autoAlpha: 0, duration: 0.5, stagger: 0.09 }, wait + 1.05);
+  if (flat) leaves.forEach((l) => { gsap.from(l, { y: 60, rotation: 3, autoAlpha: 0, duration: 0.7, ease: 'power3.out', scrollTrigger: { trigger: l, start: 'top 85%', once: true } }); spit($$('.ink', l), l, 'top 65%', 0.2); });
+  else {
+    gsap.timeline({ scrollTrigger: { trigger: '.study', start: 'top 68%', once: true } })
+      .from(leaves[0], { rotationY: 88, duration: 0.9, ease: 'power3.out' }, 0).from(leaves[1], { rotationY: -88, duration: 0.9, ease: 'power3.out' }, 0).from('.kit h3', { autoAlpha: 0, duration: 0.6, stagger: 0.1 }, 0.6);
+    spit(inks, '.study', 'top 68%', 0.8);
+  }
 
   /* projects: dealt face down like tarot, then turned over */
   $$('.card').forEach((c, i) => gsap.timeline({ scrollTrigger: { trigger: '.track', start: 'top 76%', once: true }, delay: i * 0.16 })

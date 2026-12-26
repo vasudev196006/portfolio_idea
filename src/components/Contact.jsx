@@ -17,13 +17,13 @@ export default function Contact() {
       <Sprite name="gems-l" className="deco d-gems-l" /><Sprite name="gems-l" className="deco d-gems-r" />
       <div className="wrap">
         <div className="say">
-          <h2 className="spell"><Letters text="Let’s Create" /> <span className="line"><Letters text="Something Magical" /></span></h2>
-          <p>Have an idea, a project, or just want to chat? I’d love to hear from you!</p>
-          <div className="cta"><a className="btn solid" href={`mailto:${me.email}`}><Mail className="i" aria-hidden="true" /> Get in Touch</a>
+          <h2 className="spell"><Letters text="Send Me" /> <span className="line"><Letters text="an Owl" /></span></h2>
+          <p>Email works too. Write to me about an idea, a project, or just to say hi.</p>
+          <div className="cta"><a className="btn solid" href={`mailto:${me.email}`}><Mail className="i" aria-hidden="true" /> Email Me</a>
             <button className="round" type="button" onClick={copy} aria-label="Copy email address" title="Copy email address">{note === 'Email copied' ? <Check className="i" /> : <Copy className="i" />}</button><span className="copied" role="status">{note}</span></div>
         </div>
         <div className="view"><Rune /><div className="portal"><img className="px-fill" src={url('art/window.webp')} width="181" height="129" alt="A sorcerer standing in a stone archway beneath a blood moon" /></div></div>
-        <div className="find"><h3>Find Me Here</h3><ul>{social.map(([n, t, h]) => (
+        <div className="find"><h3>Find Me Online</h3><ul>{social.map(([n, t, h]) => (
           <li key={t}><a href={h} target="_blank" rel="noopener">{n ? <i className="i brand-i" style={{ '--m': `url("${new URL(url(`icons/${n}.svg`), document.baseURI)}")` }} aria-hidden="true" /> : <ExternalLink className="i" aria-hidden="true" />}{t}</a></li>
         ))}</ul></div>
       </div>

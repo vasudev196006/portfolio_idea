@@ -42,7 +42,7 @@ h3{font-weight:400;font-size:1.2em;color:var(--cream);line-height:1.25}
 
 /* preloader */
 .loader{position:fixed;inset:0;z-index:80}
-.loader canvas{position:absolute;inset:0;width:100%;height:100%}
+.loader canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
 @keyframes turn{to{transform:rotate(1turn)}}
 
 /* nav: no boxes. A constellation runs under the links and the hat sits on the current one */
@@ -148,7 +148,7 @@ h1{font-family:'Fell SC',Georgia,serif;font-weight:400;font-size:clamp(52px,6.2v
 .photo{position:relative}.photo .rune{opacity:.26}
 .polaroid{position:relative;background:#c7b09f;padding:14px 14px 56px;rotate:-7deg;box-shadow:0 18px 30px #0c080880}
 .tape{position:absolute;left:28%;top:-18px;width:44%;height:36px;background:#c7b09fcc;rotate:3deg;z-index:1}
-.story{margin:18px 0 26px;font-size:1.1em;line-height:1.62}
+.story{text-wrap:pretty;margin:18px 0 26px;font-size:1.1em;line-height:1.62}
 .roles{display:flex;flex-wrap:wrap;gap:12px 28px}.roles li{display:flex;align-items:center;gap:10px;color:var(--cream)}.roles .i{color:var(--amber)}
 .phases{display:flex;justify-content:center;align-items:center;gap:12px;margin-bottom:22px}.phases .phase{--s:1px}.phases .phase:nth-child(4){--s:2px}
 .facts{padding:14px 26px}.facts li{display:flex;gap:16px;align-items:center;padding:12px 0;line-height:1.35}.facts .i{color:var(--rose-hi)}
@@ -156,26 +156,18 @@ h1{font-family:'Fell SC',Georgia,serif;font-weight:400;font-size:clamp(52px,6.2v
 
 /* ---------- toolkit ---------- */
 .skills{padding:clamp(90px,9vw,140px) 0 0;--top:#201415;background:linear-gradient(#201415,#1d1314)}
-/* four burning spell circles hang in the air around the bottle; the tools orbit in them */
-.kits{--d:clamp(218px,19.5vw,280px);position:relative;height:580px}
+/* one spellbook, open on the desk beside the bottle; the tools are printed on its pages in ink */
 .skills .head .rune{display:none}
-.tethers{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.tethers path{fill:none;stroke:#ff9a3c;stroke-width:3;stroke-dasharray:3 13;vector-effect:non-scaling-stroke;opacity:.5}
-.kit{position:absolute;width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2)}
-.kits .kit:nth-of-type(1){left:12%;top:50%}.kits .kit:nth-of-type(2){left:37%;top:25%}.kits .kit:nth-of-type(3){left:63%;top:25%}.kits .kit:nth-of-type(4){left:88%;top:50%}
-.circle{position:absolute;inset:0;border-radius:50%;background:radial-gradient(#ff7a2a4d,#7a1f1040 45%,#1a0b0ce6 70%);box-shadow:0 0 0 3px #ffb45a,0 0 14px 3px #ff7a2a,0 0 60px 6px #ff5a1a73,inset 0 0 34px #ff6a2a8c;transition:box-shadow .3s}
-.kit:hover .circle{box-shadow:0 0 0 3px #ffe0a0,0 0 22px 6px #ff8a2e,0 0 90px 16px #ff5a1a99,inset 0 0 50px #ff7a2ab3}
-.circle .px{width:100%;opacity:.5}
-.kit h3{position:absolute;inset:0;margin:auto;height:fit-content;width:46%;text-align:center;text-wrap:balance;font:400 clamp(20px,1.7vw,24px)/1.1 'Fell SC',Georgia,serif;color:#fff1d6;text-shadow:0 0 14px #1a0708,0 0 6px #1a0708,0 2px #1a0708}
-.kit ul{position:absolute;inset:0;z-index:2}
-.kit li{--a:calc(var(--i)*360deg/var(--n) - 90deg + var(--o,0deg));position:absolute;left:calc(50% + cos(var(--a))*var(--d)*.41);top:calc(50% + sin(var(--a))*var(--d)*.41);width:0;height:0}
-.kit:nth-of-type(1){--o:45deg}.kit:nth-of-type(3){--o:60deg}
-.tool{position:absolute;left:-50px;top:-32px;width:100px;display:grid;justify-items:center;gap:3px;font-size:15.5px;line-height:1.15;color:var(--cream);text-shadow:0 0 4px #150809,0 0 4px #150809,0 1px 2px #150809;transform-origin:50% 32px}
-.medal{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#1c0d0e;box-shadow:0 0 0 2px #c9682f,0 0 16px #ff6a2a66;transition:transform .35s cubic-bezier(.3,2,.5,1),box-shadow .25s}
-.kit li:hover .medal{transform:scale(1.22);box-shadow:0 0 0 3px #ffe0a0,0 0 30px #ff8a2e}
-.medal img,.medal .i{width:38px;height:38px;stroke-width:1.4;color:var(--cream)}.kit [data-icon=github],.kit [data-icon=express]{filter:invert(1) brightness(1.6)}
-.bottle{position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);z-index:1}.bottle::before{content:"";position:absolute;inset:-35% -45% 0;background:radial-gradient(#ff6a2a5c,#ff5a2a00 65%)}
-.s-cloche{position:relative;width:calc(66*var(--px)*1.3)}.s-plant{position:absolute;right:0;bottom:-2px;--px:2.4px}
+.study{--b:3px;display:flex;align-items:flex-end;justify-content:center;gap:clamp(20px,2.4vw,40px)}
+.bottle{position:relative;flex:none;z-index:2}.s-cloche{--px:var(--b)}
 .fumes{position:absolute;left:44%;top:6%}.fumes b{position:absolute;width:6px;height:6px;background:#ffb04a;opacity:0}.fumes b:nth-child(2){left:18px;background:#ff7a2a}.fumes b:nth-child(3){left:-16px;background:#ffe6b0}.fumes b:nth-child(4){left:32px}.fumes b:nth-child(5){left:6px;background:#e8431c}
+.book{position:relative;z-index:3;display:flex;width:calc(300*var(--b));height:calc(168*var(--b));perspective:1800px}
+.leaf{width:50%;height:100%;display:flex;flex-direction:column;justify-content:space-evenly;padding:calc(12*var(--b)) calc(9*var(--b)) calc(17*var(--b)) calc(17*var(--b));background:url(/assets/art/spellbook.webp) 0 0/200% 100% no-repeat;image-rendering:pixelated;transform-origin:100% 50%;color:#3a1210}
+.leaf+.leaf{background-position:100% 0;transform-origin:0 50%;padding-inline:calc(15*var(--b)) calc(11*var(--b))}
+.kit h3{font:400 clamp(23px,calc(9*var(--b)),30px)/1.1 'Fell SC',Georgia,serif;color:#6e1a16}
+.kit ul{display:grid;grid-template-columns:repeat(4,1fr);margin-top:calc(4*var(--b))}
+.kit li{display:grid;justify-items:start;gap:7px;font-size:clamp(15px,calc(5.6*var(--b)),17px);line-height:1.1}
+.ink{width:calc(28*var(--b));height:calc(28*var(--b));image-rendering:pixelated}
 .ledge{height:calc(24*var(--px));background:url(/assets/art/desk.webp) 0 0/calc(192*var(--px)) auto repeat-x;image-rendering:pixelated;-webkit-mask:linear-gradient(#000 45%,#0000);mask:linear-gradient(#000 45%,#0000);background-color:#1c1213}
 .skills .ledge{margin-bottom:-1px}
 
@@ -237,14 +229,10 @@ footer{position:relative;padding:44px var(--gut) 48px;--top:#130c0d;background:#
   .lamp img{animation:sway 4.5s ease-in-out infinite alternate;transform-origin:50% 0}
   .is-on .steam b{animation:st 2.7s steps(9) infinite}.is-on .steam b:nth-child(2){animation-delay:-.9s}.is-on .steam b:nth-child(3){animation-delay:-1.8s}
   .is-on .d-seal .px{animation:turn 6s linear infinite}
-  .is-on .circle .px{animation:turn 70s linear infinite reverse}
-  .is-on .orbiting ul{animation:turn 54s linear infinite}.is-on .orbiting .tool{animation:turn 54s linear infinite reverse}
-  .is-on .kit:hover ul,.is-on .kit:hover .tool{animation-play-state:paused}
-  .is-on .tethers path{animation:flow 1.1s linear infinite}
   .is-on .fumes b{animation:fume 2.6s steps(14) infinite}.is-on .fumes b:nth-child(2){animation-delay:-.6s}.is-on .fumes b:nth-child(3){animation-delay:-1.1s}.is-on .fumes b:nth-child(4){animation-delay:-1.7s}.is-on .fumes b:nth-child(5){animation-delay:-2.2s}
   .is-on .thought{animation:bob 3.4s ease-in-out infinite alternate}.is-on .typed u{animation:tw .5s steps(1) infinite alternate}
 }
-@keyframes flow{to{stroke-dashoffset:-16}}@keyframes fume{0%{opacity:0;transform:none}20%{opacity:1}100%{opacity:0;transform:translateY(-120px)}}@keyframes bob{to{transform:translateY(-7px)}}
+@keyframes fume{0%{opacity:0;transform:none}20%{opacity:1}100%{opacity:0;transform:translateY(-120px)}}@keyframes bob{to{transform:translateY(-7px)}}
 @keyframes tw{from{opacity:1}to{opacity:.25}}@keyframes fl{from{opacity:.75}to{opacity:1}}
 @keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
 @keyframes st{0%{opacity:0;transform:none}35%{opacity:.7}100%{opacity:0;transform:translateY(calc(-16*var(--px)))}}
@@ -255,9 +243,12 @@ footer{position:relative;padding:44px var(--gut) 48px;--top:#130c0d;background:#
   .about .wrap{grid-template-columns:minmax(210px,280px) minmax(0,1fr)}.facts-w{grid-column:1/-1}.facts{display:grid;grid-template-columns:repeat(2,auto);column-gap:32px}
   .contact .wrap{grid-template-columns:1fr 1fr}.view{grid-row:1/3;grid-column:2;margin:0}
 }
-@media (max-width:1099px){
-  .kits{--d:clamp(236px,37vw,290px);height:auto;display:grid;grid-template-columns:repeat(2,var(--d));justify-content:center;gap:44px 48px}.tethers{display:none}
-  .kits .kit:nth-of-type(n){position:relative;left:auto;top:auto;margin:0}.bottle{position:relative;grid-column:1/-1;left:auto;transform:none;justify-self:center;margin-top:20px}
+@media (max-width:1399px),(max-height:779px){.study{--b:2.5px}}
+@media (max-width:1159px){.study{--b:2.1px;gap:18px}}
+@media (max-width:999px){
+  .study{--b:2px;flex-direction:column;align-items:center}.bottle{align-self:center;margin:0}.book{flex-direction:column;align-items:center;width:100%;height:auto;gap:18px;padding-bottom:28px}
+  .leaf,.leaf+.leaf{width:min(100%,430px);height:auto;gap:26px;padding:32px 24px 34px;background:url(/assets/art/leaf.webp) 0 0/100% 100% no-repeat;image-rendering:pixelated;transform-origin:50% 50%}.leaf:first-child{margin-right:8px}.leaf+.leaf{margin-left:8px}
+  .ink{width:56px;height:56px}.kit h3{font-size:25px}.kit ul{margin-top:12px}.kit li{font-size:15px}
 }
 @media (max-width:899px){
   .nav{height:68px}
@@ -290,7 +281,6 @@ footer{position:relative;padding:44px var(--gut) 48px;--top:#130c0d;background:#
   .about .wrap{grid-template-columns:1fr}.polaroid{width:min(68vw,270px);margin:0 auto 12px;rotate:-5deg}
   .facts{grid-template-columns:1fr;padding:12px 22px}.d-seal{right:8px;top:44px}.d-seal .px{width:62px}
   .d-bloom-l{display:none}.d-bloom-r{--px:1.3px;bottom:-50px}
-  .kits{--d:252px;grid-template-columns:100%;gap:18px}.kits .kit:nth-of-type(odd){justify-self:start}.kits .kit:nth-of-type(even){justify-self:end}.kit{margin-inline:4px!important}.s-plant{--px:1.5px}.bottle{--px:2px}.tool{font-size:15px}
   .projects .head{text-align:left}.projects .head .btn{position:relative;margin-top:18px}.d-bloom-l2{left:auto;right:0;transform:scaleX(-1);--px:1.3px}
   .rail>.round{display:none}.card{flex-basis:84vw}.card a{height:390px;padding:24px 88px 26px 24px}.track{gap:14px}.px-cover{width:100%;height:68%}.card a::after{background:linear-gradient(0deg,#0d0809 36%,#0d080900 80%)}
   .path{max-width:330px}.path ol{grid-template-columns:1fr;gap:34px}.path li{text-align:left;padding-left:92px;min-height:72px}.path li p{margin:2px 0 0;max-width:none}.path h3{margin:0;padding-top:4px}
